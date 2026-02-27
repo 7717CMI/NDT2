@@ -43,24 +43,39 @@ export function ComparisonTable({ title, height = 600 }: ComparisonTableProps) {
       return 0
     }
 
+    // Calculate totals per geography+segmentType for market share
+    const shareTotals: Record<string, number> = {}
+    filtered.forEach(record => {
+      const key = `${record.geography}||${record.segment_type}`
+      const value = record.time_series[year] || 0
+      shareTotals[key] = (shareTotals[key] || 0) + value
+    })
+
     // Transform to table format
-    return filtered.map(record => ({
-      geography: record.geography,
-      segment: record.segment,
-      segmentType: record.segment_type,
-      currentValue: record.time_series[year] || 0,
-      startValue: record.time_series[startYear] || 0,
-      endValue: record.time_series[endYear] || 0,
-      growth: record.time_series[startYear] > 0 
-        ? (((record.time_series[endYear] || 0) - (record.time_series[startYear] || 0)) / record.time_series[startYear] * 100)
-        : 0,
-      cagr: parseCAGR(record.cagr),
-      marketShare: record.market_share || 0,
-      sparkline: Object.entries(record.time_series)
-        .filter(([y]) => parseInt(y) >= startYear && parseInt(y) <= endYear)
-        .sort(([a], [b]) => parseInt(a) - parseInt(b))
-        .map(([, value]) => value)
-    }))
+    return filtered.map(record => {
+      const shareKey = `${record.geography}||${record.segment_type}`
+      const total = shareTotals[shareKey] || 0
+      const currentValue = record.time_series[year] || 0
+      const marketShare = total > 0 ? (currentValue / total) * 100 : 0
+
+      return {
+        geography: record.geography,
+        segment: record.segment,
+        segmentType: record.segment_type,
+        currentValue,
+        startValue: record.time_series[startYear] || 0,
+        endValue: record.time_series[endYear] || 0,
+        growth: record.time_series[startYear] > 0
+          ? (((record.time_series[endYear] || 0) - (record.time_series[startYear] || 0)) / record.time_series[startYear] * 100)
+          : 0,
+        cagr: parseCAGR(record.cagr),
+        marketShare,
+        sparkline: Object.entries(record.time_series)
+          .filter(([y]) => parseInt(y) >= startYear && parseInt(y) <= endYear)
+          .sort(([a], [b]) => parseInt(a) - parseInt(b))
+          .map(([, value]) => value)
+      }
+    })
   }, [data, filters])
 
   const sortedData = useMemo(() => {
