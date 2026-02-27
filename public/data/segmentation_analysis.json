@@ -1,28 +1,49 @@
 {
   "Global": {
-    "By Type": {
-      "Sub-Normothermic Perfusion (20–34°C)": {},
-      "Warm or Normothermic Perfusion (35–37°C)": {}
+    "By NDT Technology Type": {
+      "Optical Coherence Tomography (OCT)": {},
+      "Laser Shearography": {},
+      "Digital Holography / Interferometry": {},
+      "Terahertz Inspection": {},
+      "Laser-Ultrasound (Optically Generated Ultrasound)": {}
     },
-    "By Organ Type": {
-      "Liver": {},
-      "Heart": {},
-      "Lung": {},
-      "Kidney": {},
-      "Others (Pancreas, Small bowel / Intestine, Composite Tissues / Limb Perfusion (emerging use cases))": {}
+    "By Equipment Layer": {
+      "Light Sources": {},
+      "Detection & Imaging Modules": {},
+      "Integrated Inspection Systems": {},
+      "Software & Analytics": {},
+      "Inspection Services": {}
     },
-    "Application / Use Case": {
-      "Organ Preservation": {},
-      "Viability Assessment": {},
-      "Physiologic Transport": {},
-      "Reconditioning Marginal Organs": {},
-      "Others (Research Use / Protocol development)": {}
+    "By Application": {
+      "Composite Inspection": {},
+      "Adhesive Bond Testing": {},
+      "Coating & Thin Film Measurement": {},
+      "Layered Material Analysis": {},
+      "Additive Manufacturing Quality Control (QC)": {}
     },
-    "By End User": {
-      "Hospitals & Clinics": {},
-      "Specialty Clinic/Centers": {},
-      "Transplant Centers": {},
-      "Others (Research Institutes/Centers, Organ Procurement Organizations, etc.)": {}
+    "By End-Use Industry": {
+      "Aerospace & Defense": {},
+      "Automotive & EV": {},
+      "Energy": {},
+      "Industrial Manufacturing": {},
+      "Electronics & Semiconductor": {}
+    },
+    "By Competitive Category": {
+      "Light Source OEMs": {
+        "SuperLight Photonics": {}
+      },
+      "Optical NDT System OEMs": {},
+      "NDT Service Providers (TIC)": {
+        "Bureau Veritas": {},
+        "SGS": {},
+        "TÜV": {},
+        "Intertek": {}
+      },
+      "Multi-Technology NDT OEMs": {
+        "GE Inspection Technologies": {},
+        "Olympus": {},
+        "Baker Hughes": {}
+      }
     },
     "By Region": {
       "North America": {
